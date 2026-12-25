@@ -1,0 +1,16 @@
+{
+  "name": "sbs-wow-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Schools+ (School Based Services) week over week dashboard (Care Options for Kids, Therapy+)",
+  "type": "module",
+  "scripts": {
+    "condense": "node tools/condense_sldr.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

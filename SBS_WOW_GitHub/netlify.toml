@@ -1,0 +1,28 @@
+# Therapy WOW dashboard. Netlify reads everything it needs from this file:
+# no build command, publish the repo root, functions in netlify/functions.
+# The two functions declare their own /api routes, so no redirects are needed.
+[build]
+  command = ""
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Keep the build tools out of the published site
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
